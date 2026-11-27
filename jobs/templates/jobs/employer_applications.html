@@ -1,0 +1,88 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}Applications Received | JobConnect{% endblock %}
+
+{% block content %}
+
+<div style="max-width:1100px; margin:40px auto; padding:20px;">
+
+    <h1 style="color:var(--primary); margin-bottom:10px;">
+        Applications Received
+    </h1>
+
+    <div class="job-card" style="padding:25px; margin:25px 0;">
+
+        <h2>{{ job.title }}</h2>
+
+        <p><strong>Company:</strong> {{ job.company }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Total Applications:</strong> {{ total_applications }}</p>
+
+    </div>
+
+    <h2 style="margin-bottom:20px;">Applicant Details</h2>
+
+    {% for application in applications %}
+
+    <div class="job-card" style="padding:25px; margin-bottom:20px;">
+
+        <h3>{{ application.applicant.username }}</h3>
+
+        <p>
+            <strong>Applicant Name:</strong>
+            {{ application.applicant.get_full_name|default:application.applicant.username }}
+        </p>
+
+        <p>
+            <strong>Job:</strong>
+            {{ application.job_title }}
+        </p>
+
+        <p>
+            <strong>Company:</strong>
+            {{ application.company }}
+        </p>
+
+        <p>
+            <strong>Applied On:</strong>
+            {{ application.applied_at|date:"d M Y" }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ application.get_status_display }}
+        </p>
+
+        {% if application.cover_letter %}
+        <p style="margin-top:15px;">
+            <strong>Cover Letter:</strong><br>
+            {{ application.cover_letter }}
+        </p>
+        {% endif %}
+
+        {% if application.resume %}
+        <p style="margin-top:15px;">
+            <a href="{{ application.resume.url }}" target="_blank" class="btn-primary">
+                View Resume
+            </a>
+        </p>
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="job-card" style="padding:30px; text-align:center;">
+        <h3>No applications received yet.</h3>
+        <p>Applications for this job will appear here.</p>
+    </div>
+
+    {% endfor %}
+
+    <a href="{% url 'employer_dashboard' %}" class="btn-outline">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

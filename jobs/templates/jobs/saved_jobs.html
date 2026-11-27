@@ -1,0 +1,91 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}Saved Jobs | JobConnect{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 1100px; margin: 40px auto; padding: 20px;">
+
+    <div style="background: linear-gradient(135deg, #123c69, #2563eb); padding: 40px; border-radius: 16px; color: white; margin-bottom: 30px;">
+
+        <h1 style="color: white; margin-bottom: 10px;">My Saved Jobs</h1>
+
+        <p style="color: #dbeafe;">Keep track of the opportunities you are interested in.</p>
+
+    </div>
+
+    <h2 style="margin-bottom: 25px;">Saved Opportunities</h2>
+
+    {% if saved_jobs %}
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px;">
+
+            {% for saved in saved_jobs %}
+
+                <div style="background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 14px; padding: 25px; box-shadow: var(--shadow);">
+
+                    <h3>{{ saved.job.title }}</h3>
+
+                    <p style="color: var(--primary); font-weight: bold; margin-top: 8px;">
+                        {{ saved.job.company }}
+                    </p>
+
+                    <p style="margin-top: 10px;">
+                        Location: {{ saved.job.location }}
+                    </p>
+
+                    <p>
+                        Type: {{ saved.job.get_job_type_display }}
+                    </p>
+
+                    <p>
+                        Work Mode: {{ saved.job.get_work_mode_display }}
+                    </p>
+
+                    <p style="margin-top: 12px;">
+                        {{ saved.job.description|truncatewords:20 }}
+                    </p>
+
+                    <a href="{% url 'apply_job' saved.job.id %}" class="btn-primary" style="display: block; text-align: center; margin-top: 18px;">
+                        Apply Now
+                    </a>
+
+                    <form method="POST" action="{% url 'remove_saved_job' saved.job.id %}" style="margin-top: 10px;">
+                        {% csrf_token %}
+
+                        <button type="submit" style="width: 100%; padding: 11px; background: #fee2e2; color: #dc2626; border: none; border-radius: 8px;">
+                            Remove Saved Job
+                        </button>
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div style="background: var(--card-bg); border: 1px dashed var(--border-color); border-radius: 14px; padding: 50px 20px; text-align: center;">
+
+            <h2>No Saved Jobs Yet</h2>
+
+            <p style="margin: 15px 0; color: var(--muted-color);">
+                Browse jobs and save the opportunities you like.
+            </p>
+
+            <a href="{% url 'job_list' %}" class="btn-primary">
+                Explore Jobs
+            </a>
+
+            <a href="{% url 'internship_list' %}" class="btn-primary" style="margin-left: 10px;">
+                Explore Internships
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

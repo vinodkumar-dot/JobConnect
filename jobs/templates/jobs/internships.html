@@ -1,0 +1,131 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}Internships | JobConnect{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 1200px; margin: 40px auto; padding: 20px;">
+
+    <div style="background: linear-gradient(135deg, #123c69, #2563eb); padding: 45px 35px; border-radius: 18px; color: white; margin-bottom: 35px;">
+
+        <h1 style="font-size: 36px; margin-bottom: 12px;">
+            Explore Internships
+        </h1>
+
+        <p style="font-size: 17px; margin: 0;">
+            Discover internship opportunities and gain practical experience to build your career.
+        </p>
+
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px;">
+
+        <div>
+            <h2 style="color: #1e293b; margin: 0;">
+                Latest Internships
+            </h2>
+
+            <p style="color: #64748b; margin-top: 8px;">
+                Find the right opportunity for your future.
+            </p>
+        </div>
+
+        <span style="background: #dbeafe; color: #1d4ed8; padding: 10px 18px; border-radius: 25px; font-weight: bold;">
+            {{ internships|length }} Opportunities
+        </span>
+
+    </div>
+
+    {% if internships %}
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px;">
+
+            {% for internship in internships %}
+
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 15px; padding: 25px; box-shadow: 0 5px 18px rgba(0,0,0,0.05);">
+
+                    <span style="background: #dcfce7; color: #15803d; padding: 7px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">
+                        INTERNSHIP
+                    </span>
+
+                    <h3 style="color: #1e293b; font-size: 22px; margin-top: 18px;">
+                        {{ internship.title }}
+                    </h3>
+
+                    <p style="color: #2563eb; font-weight: 600;">
+                        {{ internship.company }}
+                    </p>
+
+                    <p style="color: #64748b;">
+                        📍 {{ internship.location }}
+                    </p>
+
+                    <p style="color: #64748b;">
+                        💰 Stipend:
+                        {% if internship.stipend %}
+                            {{ internship.stipend }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </p>
+
+                    <p style="color: #64748b;">
+                        ⏳ Duration:
+                        {% if internship.duration %}
+                            {{ internship.duration }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </p>
+
+                    <p style="color: #64748b;">
+                        💼 {{ internship.get_work_mode_display }}
+                    </p>
+
+                    <p style="color: #475569; line-height: 1.6;">
+                        {{ internship.description|truncatewords:25 }}
+                    </p>
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'apply_job' internship.id %}" style="display: block; text-align: center; background: #2563eb; color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 20px;">
+                            Apply Now
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}" style="display: block; text-align: center; background: #2563eb; color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 20px;">
+                            Login to Apply
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div style="background: white; padding: 55px 20px; text-align: center; border-radius: 15px; border: 1px solid #e2e8f0;">
+
+            <h2 style="color: #334155;">
+                No Internships Available Yet
+            </h2>
+
+            <p style="color: #64748b;">
+                New internship opportunities will appear here once employers publish them.
+            </p>
+
+            <a href="{% url 'home' %}" style="display: inline-block; background: #2563eb; color: white; padding: 12px 25px; border-radius: 8px; text-decoration: none; margin-top: 15px;">
+                Back to Home
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Application Submitted - JobConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 60px auto;
+            padding: 40px 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            font-size: 50px;
+            line-height: 75px;
+        }
+
+        h1 {
+            color: #16a34a;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4b5563;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary {
+            background: #16a34a;
+        }
+
+        .secondary:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">&#10003;</div>
+
+        <h1>Application Submitted!</h1>
+
+        <p>
+            Your application for
+            <strong>{{ job_title }}</strong>
+            has been submitted successfully.
+        </p>
+
+        <p>
+            Thank you for applying through JobConnect.
+            Your application has been received.
+        </p>
+
+        <div class="buttons">
+            <a href="/jobs/">Browse More Jobs</a>
+
+            <a href="/dashboard/" class="secondary">
+                Go to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+

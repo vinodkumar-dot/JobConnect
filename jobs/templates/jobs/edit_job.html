@@ -1,0 +1,125 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}Edit Opportunity | JobConnect{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 850px; margin: 40px auto; padding: 35px; background: white; border-radius: 16px; box-shadow: 0 5px 25px rgba(0,0,0,0.08);">
+
+    <h1 style="color: #1e3a8a; margin-bottom: 10px;">Edit Opportunity</h1>
+
+    <p style="color: #64748b; margin-bottom: 30px;">
+        Update the details of your published job or internship.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Opportunity Title *</label>
+        <input type="text" name="title" value="{{ job.title }}" required
+               style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+
+        <label>Company Name *</label>
+        <input type="text" name="company" value="{{ job.company }}" required
+               style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+
+        <label>Location *</label>
+        <input type="text" name="location" value="{{ job.location }}" required
+               style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+
+        <label>Opportunity Type *</label>
+        <select name="job_type" id="job_type" onchange="toggleFields()"
+                style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+
+            {% if job.job_type == 'job' %}
+                <option value="job" selected>Full-Time Job</option>
+                <option value="internship">Internship</option>
+            {% else %}
+                <option value="job">Full-Time Job</option>
+                <option value="internship" selected>Internship</option>
+            {% endif %}
+
+        </select>
+
+        <div id="salary_field">
+            <label>Salary</label>
+            <input type="text" name="salary" value="{{ job.salary }}"
+                   style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+        </div>
+
+        <div id="internship_fields">
+            <label>Stipend</label>
+            <input type="text" name="stipend" value="{{ job.stipend }}"
+                   style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+
+            <label>Duration</label>
+            <input type="text" name="duration" value="{{ job.duration }}"
+                   style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+        </div>
+
+        <label>Work Mode *</label>
+        <select name="work_mode"
+                style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">
+
+            {% if job.work_mode == 'onsite' %}
+                <option value="onsite" selected>On-site</option>
+            {% else %}
+                <option value="onsite">On-site</option>
+            {% endif %}
+
+            {% if job.work_mode == 'remote' %}
+                <option value="remote" selected>Remote</option>
+            {% else %}
+                <option value="remote">Remote</option>
+            {% endif %}
+
+            {% if job.work_mode == 'hybrid' %}
+                <option value="hybrid" selected>Hybrid</option>
+            {% else %}
+                <option value="hybrid">Hybrid</option>
+            {% endif %}
+
+        </select>
+
+        <label>Description *</label>
+        <textarea name="description" rows="6" required
+                  style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px;">{{ job.description }}</textarea>
+
+        <label>Requirements</label>
+        <textarea name="requirements" rows="5"
+                  style="width: 100%; padding: 12px; margin: 8px 0 25px; border: 1px solid #cbd5e1; border-radius: 8px;">{{ job.requirements }}</textarea>
+
+        <button type="submit"
+                style="background: #2563eb; color: white; padding: 14px 30px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">
+            Save Changes
+        </button>
+
+        <a href="{% url 'employer_dashboard' %}"
+           style="margin-left: 15px; color: #475569; text-decoration: none;">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+<script>
+function toggleFields() {
+    const type = document.getElementById("job_type").value;
+    const salary = document.getElementById("salary_field");
+    const internship = document.getElementById("internship_fields");
+
+    if (type === "internship") {
+        salary.style.display = "none";
+        internship.style.display = "block";
+    } else {
+        salary.style.display = "block";
+        internship.style.display = "none";
+    }
+}
+
+toggleFields();
+</script>
+
+{% endblock %}

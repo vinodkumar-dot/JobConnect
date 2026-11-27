@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - JobConnect</title>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f3f6fb;
+        color: #1e293b;
+        min-height: 100vh;
+    }
+
+    header {
+        background: white;
+        padding: 18px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: bold;
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    .home-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .register-card {
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    h1 {
+        text-align: center;
+        color: #1e3a8a;
+        font-size: 29px;
+        margin: 0 0 12px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 28px;
+    }
+
+    form p {
+        margin: 0 0 20px;
+    }
+
+    form label {
+        display: block;
+        font-weight: bold;
+        color: #334155;
+        margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    select {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 15px;
+        background: white;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .helptext {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 7px;
+    }
+
+    .helptext ul {
+        padding-left: 20px;
+    }
+
+    .errorlist {
+        color: #dc2626;
+        font-size: 13px;
+        padding-left: 20px;
+        line-height: 1.5;
+    }
+
+    .message {
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 14px;
+    }
+
+    /* PASSWORD EYE ICON */
+
+    .password-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .password-wrapper input {
+        padding-right: 48px;
+    }
+
+    .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #64748b;
+        cursor: pointer;
+        font-size: 20px;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .password-toggle:hover {
+        color: #2563eb;
+    }
+
+    .password-toggle:focus-visible {
+        outline: 2px solid #2563eb;
+        border-radius: 5px;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 8px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .register-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .login-text {
+        text-align: center;
+        color: #64748b;
+        margin: 24px 0 12px;
+        line-height: 1.6;
+    }
+
+    a {
+        color: #2563eb;
+    }
+
+    .bottom-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        text-decoration: none;
+    }
+
+    footer {
+        text-align: center;
+        color: #64748b;
+        padding: 25px 15px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+        header {
+            padding: 16px 5%;
+        }
+
+        .register-card {
+            padding: 25px 20px;
+        }
+
+        h1 {
+            font-size: 25px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'home' %}" class="logo">JobConnect</a>
+    <a href="{% url 'home' %}" class="home-link">Home</a>
+</header>
+
+<main class="container">
+
+<div class="register-card">
+
+    <h1>Create Your Account</h1>
+
+    <p class="subtitle">
+        Join JobConnect to explore opportunities and grow your career.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <p>
+            <label for="id_username">Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </p>
+
+        <p>
+            <label for="id_password1">Password</label>
+
+            <div class="password-wrapper">
+                {{ form.password1 }}
+
+                <button type="button"
+                        class="password-toggle"
+                        data-target="id_password1"
+                        aria-label="Show password"
+                        title="Show password">
+                    &#128065;
+                </button>
+            </div>
+
+            {{ form.password1.errors }}
+        </p>
+
+        <p>
+            <label for="id_password2">Confirm Password</label>
+
+            <div class="password-wrapper">
+                {{ form.password2 }}
+
+                <button type="button"
+                        class="password-toggle"
+                        data-target="id_password2"
+                        aria-label="Show confirm password"
+                        title="Show confirm password">
+                    &#128065;
+                </button>
+            </div>
+
+            {{ form.password2.errors }}
+        </p>
+
+        <p>
+            <label for="role">Register as</label>
+
+            <select name="role" id="role" required>
+                <option value="seeker">Job Seeker</option>
+                <option value="employer">Job Provider</option>
+            </select>
+        </p>
+
+        <button type="submit" class="register-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <p class="login-text">
+        Already have an account?
+        <a href="{% url 'login' %}">Log in</a>
+    </p>
+
+    <a href="{% url 'home' %}" class="bottom-link">
+        &larr; Back to Home
+    </a>
+
+</div>
+
+</main>
+
+<footer>
+    &copy; 2026 JobConnect. Connecting talent with opportunity.
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggleButtons = document.querySelectorAll(".password-toggle");
+
+    toggleButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const targetId = button.getAttribute("data-target");
+            const passwordInput = document.getElementById(targetId);
+
+            if (!passwordInput) {
+                return;
+            }
+
+            const isHidden = passwordInput.type === "password";
+
+            passwordInput.type = isHidden ? "text" : "password";
+
+            button.innerHTML = isHidden ? "&#128064;" : "&#128065;";
+
+            button.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            button.setAttribute(
+                "title",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,387 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}Find Jobs - JobConnect{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    .jobs-page {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 22px;
+    }
+
+    .jobs-header {
+        margin-bottom: 28px;
+    }
+
+    .jobs-header h1 {
+        font-size: 32px;
+        color: var(--text-color);
+        margin-bottom: 8px;
+    }
+
+    .jobs-header p {
+        color: var(--muted-color);
+    }
+
+    .search-panel {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow);
+        margin-bottom: 30px;
+    }
+
+    .search-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .search-field label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .search-field input,
+    .search-field select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+        background: var(--input-bg);
+        color: var(--input-text);
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .search-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        align-items: center;
+    }
+
+    .search-btn,
+    .reset-btn {
+        padding: 12px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .search-btn {
+        background: var(--primary);
+        color: white;
+    }
+
+    .reset-btn {
+        background: var(--soft-bg);
+        color: var(--primary);
+    }
+
+    .results-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 12px;
+    }
+
+    .results-heading h2 {
+        color: var(--text-color);
+        font-size: 23px;
+    }
+
+    .results-count {
+        background: var(--soft-bg);
+        color: var(--primary);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .jobs-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .job-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        padding: 23px;
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease;
+    }
+
+    .job-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .job-card h3 {
+        color: var(--text-color);
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .company-name {
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .job-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .job-detail {
+        background: var(--soft-bg);
+        color: var(--text-color);
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 13px;
+    }
+
+    .job-description {
+        color: var(--muted-color);
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .posted-date {
+        color: var(--muted-color);
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .job-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .job-action {
+        display: inline-block;
+        padding: 10px 17px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .apply-btn {
+        background: var(--primary);
+        color: white;
+    }
+
+    .save-btn {
+        background: var(--soft-bg);
+        color: var(--primary);
+    }
+
+    .empty-results {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        padding: 45px 20px;
+        text-align: center;
+        color: var(--muted-color);
+        grid-column: 1 / -1;
+    }
+
+    @media (max-width: 800px) {
+        .search-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .jobs-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .search-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .search-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-btn,
+        .reset-btn {
+            text-align: center;
+        }
+
+        .results-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="jobs-page">
+
+```
+<div class="jobs-header">
+    <h1>Find Your Dream Job</h1>
+    <p>Discover opportunities that match your skills, interests and career goals.</p>
+</div>
+
+<form method="GET" action="{% url 'job_list' %}" class="search-panel">
+
+    <div class="search-grid">
+
+        <div class="search-field">
+            <label for="search-query">Job Title or Keyword</label>
+            <input
+                type="text"
+                id="search-query"
+                name="q"
+                placeholder="Python Developer, Data Analyst..."
+                value="{{ search_query }}"
+            >
+        </div>
+
+        <div class="search-field">
+            <label for="search-location">Location</label>
+            <input
+                type="text"
+                id="search-location"
+                name="location"
+                placeholder="Bengaluru, Chennai..."
+                value="{{ location_query }}"
+            >
+        </div>
+
+        <div class="search-field">
+            <label for="search-company">Company</label>
+            <input
+                type="text"
+                id="search-company"
+                name="company"
+                placeholder="Company name"
+                value="{{ company_query }}"
+            >
+        </div>
+
+        <div class="search-field">
+            <label for="search-work-mode">Work Mode</label>
+            <select id="search-work-mode" name="work_mode">
+                <option value="">All Work Modes</option>
+                <option value="onsite" {% if work_mode =="onsite" %}selected{% endif %}>On-site</option>
+                <option value="remote" {% if work_mode =="remote" %}selected{% endif %}>Remote</option>
+                <option value="hybrid" {% if work_mode =="hybrid" %}selected{% endif %}>Hybrid</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="search-salary">Salary Range</label>
+            <select id="search-salary" name="salary">
+                <option value="">All Salary Ranges</option>
+                <option value="below_10000" {% if salary_range == "below_10000" %}selected{% endif %}>Below ₹10,000</option>
+                <option value="10000_25000" {% if salary_range == "10000_25000" %}selected{% endif %}>₹10,000 - ₹25,000</option>
+                <option value="25000_50000" {% if salary_range == "25000_50000" %}selected{% endif %}>₹25,000 - ₹50,000</option>
+                <option value="above_50000" {% if salary_range == "above_50000" %}selected{% endif %}>Above ₹50,000</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="search-actions">
+        <button type="submit" class="search-btn">Search Jobs</button>
+        <a href="{% url 'job_list' %}" class="reset-btn">Clear Filters</a>
+    </div>
+
+</form>
+
+<div class="results-heading">
+    <h2>Available Jobs</h2>
+    <span class="results-count">{{ total_results }} Jobs Found</span>
+</div>
+
+<div class="jobs-grid">
+
+    {% for job in jobs %}
+
+        <div class="job-card">
+
+            <h3>{{ job.title }}</h3>
+
+            <div class="company-name">{{ job.company }}</div>
+
+            <div class="job-details">
+                <span class="job-detail">{{ job.location }}</span>
+                <span class="job-detail">{{ job.get_work_mode_display }}</span>
+                <span class="job-detail">{{ job.salary }}</span>
+            </div>
+
+            <p class="job-description">
+                {{ job.description|truncatewords:30 }}
+            </p>
+
+            <div class="posted-date">
+                Posted on {{ job.posted_at|date:"d M Y" }}
+            </div>
+
+            <div class="job-actions">
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'save_job' job.id %}" class="job-action save-btn">
+                        Save Job
+                    </a>
+
+                    <a href="{% url 'apply_job' job.id %}" class="job-action apply-btn">
+                        Apply Now
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="job-action save-btn">
+                        Login to Save
+                    </a>
+
+                    <a href="{% url 'login' %}" class="job-action apply-btn">
+                        Login to Apply
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-results">
+            <h3>No Jobs Found</h3>
+            <p>Try changing your search keywords or filters.</p>
+            <a href="{% url 'job_list' %}" class="job-action apply-btn">
+                View All Jobs
+            </a>
+        </div>
+
+    {% endfor %}
+
+</div>
+</div>
+{% endblock %}

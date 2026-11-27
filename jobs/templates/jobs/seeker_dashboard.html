@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Seeker Dashboard | JobConnect</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172b4d;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0969f5;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #42526e;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #0969f5;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #0969f5, #173b82);
+            color: white;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 25px rgba(9, 105, 245, 0.18);
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e3edff;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
+            border: 1px solid #edf1f7;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-card p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            color: #0969f5;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
+            border: 1px solid #edf1f7;
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+            color: #172b4d;
+        }
+
+        .chart-description {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        #applicationChart {
+            width: 100%;
+            min-height: 300px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .application-item {
+            padding: 17px 0;
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .application-item:last-child {
+            border-bottom: none;
+        }
+
+        .application-item h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .application-item p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: capitalize;
+            background: #eaf2ff;
+            color: #0969f5;
+        }
+
+        .status-pending {
+            background: #fff3d6;
+            color: #b7791f;
+        }
+
+        .status-shortlisted {
+            background: #e0efff;
+            color: #1765c1;
+        }
+
+        .status-accepted {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quick-links a {
+            display: block;
+            padding: 15px 16px;
+            background: #f3f7ff;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #0969f5;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .quick-links a:hover {
+            background: #0969f5;
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .empty-message {
+            color: #718096;
+            text-align: center;
+            padding: 28px 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8794a8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-card h2 {
+                font-size: 24px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="{% url 'home' %}" class="logo">
+        JobConnect
+    </a>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'job_list' %}">Find Jobs</a>
+        <a href="{% url 'my_applications' %}">My Applications</a>
+        <a href="{% url 'profile' %}">My Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <section class="welcome">
+
+        <h1>
+            Welcome, {{ request.user.username }}!
+        </h1>
+
+        <p>
+            Track your applications, explore opportunities
+            and take the next step in your career.
+        </p>
+
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Available Jobs</p>
+            <h2>{{ total_jobs|default:0 }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>My Applications</p>
+            <h2>{{ my_applications|default:0 }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Applications</p>
+            <h2>{{ pending_applications|default:0 }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Shortlisted</p>
+            <h2>{{ shortlisted_applications|default:0 }}</h2>
+        </div>
+
+    </section>
+
+    <section
+        class="panel"
+        id="applicationAnalytics"
+        data-pending="{{ application_chart.pending|default:0 }}"
+        data-shortlisted="{{ application_chart.shortlisted|default:0 }}"
+        data-accepted="{{ application_chart.accepted|default:0 }}"
+        data-rejected="{{ application_chart.rejected|default:0 }}"
+    >
+
+        <h2>Application Analytics</h2>
+
+        <p class="chart-description">
+            Visual overview of your job application progress
+            and current application status.
+        </p>
+
+        <div id="applicationChart"></div>
+
+    </section>
+
+    <div class="dashboard-grid">
+
+        <section class="panel">
+
+            <h2>Recent Applications</h2>
+
+            {% for application in recent_applications %}
+
+                <div class="application-item">
+
+                    <h3>{{ application.job.title }}</h3>
+
+                    <p>{{ application.job.company }}</p>
+
+                    <span class="status status-{{ application.status }}">
+                        {{ application.status }}
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    You haven't applied for any jobs yet.
+                    <br>
+                    Explore available opportunities to get started!
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-links">
+
+                <a href="{% url 'job_list' %}">
+                    Browse Available Jobs
+                </a>
+
+                <a href="{% url 'internship_list' %}">
+                    Explore Internships
+                </a>
+
+                <a href="{% url 'my_applications' %}">
+                    View My Applications
+                </a>
+
+                <a href="{% url 'profile' %}">
+                    View My Profile
+                </a>
+
+                <a href="{% url 'home' %}">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 JobConnect. Connecting talent with opportunity.
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const analytics = document.getElementById("applicationAnalytics");
+        const chartElement = document.getElementById("applicationChart");
+
+        if (!analytics || !chartElement) {
+            return;
+        }
+
+        if (typeof ApexCharts === "undefined") {
+            chartElement.innerHTML =
+                "<p>Unable to load the analytics chart. Please check your internet connection.</p>";
+            return;
+        }
+
+        const pending = Number(analytics.dataset.pending);
+        const shortlisted = Number(analytics.dataset.shortlisted);
+        const accepted = Number(analytics.dataset.accepted);
+        const rejected = Number(analytics.dataset.rejected);
+
+        const applicationOptions = {
+            series: [{
+                name: "Applications",
+                data: [
+                    pending,
+                    shortlisted,
+                    accepted,
+                    rejected
+                ]
+            }],
+
+            chart: {
+                type: "bar",
+                height: 320,
+                toolbar: {
+                    show: true
+                },
+                fontFamily: "Arial, sans-serif",
+                animations: {
+                    enabled: true,
+                    speed: 900
+                }
+            },
+
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    borderRadius: 7,
+                    barHeight: "48%",
+                    distributed: true
+                }
+            },
+
+            colors: [
+                "#F5A623",
+                "#3887F6",
+                "#16B887",
+                "#EF5B68"
+            ],
+
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    colors: ["#334155"]
+                }
+            },
+
+            xaxis: {
+                categories: [
+                    "Pending",
+                    "Shortlisted",
+                    "Accepted",
+                    "Rejected"
+                ],
+                min: 0,
+                forceNiceScale: true,
+                labels: {
+                    style: {
+                        colors: "#718096"
+                    }
+                }
+            },
+
+            yaxis: {
+                labels: {
+                    style: {
+                        colors: "#42526e",
+                        fontSize: "13px",
+                        fontWeight: 600
+                    }
+                }
+            },
+
+            grid: {
+                borderColor: "#edf1f7",
+                strokeDashArray: 4
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (value) {
+                        return value + " application(s)";
+                    }
+                }
+            },
+
+            legend: {
+                show: false
+            },
+
+            responsive: [{
+                breakpoint: 600,
+                options: {
+                    chart: {
+                        height: 290
+                    }
+                }
+            }]
+        };
+
+        const applicationChart = new ApexCharts(
+            chartElement,
+            applicationOptions
+        );
+
+        applicationChart.render();
+
+    });
+</script>
+
+</body>
+</html>

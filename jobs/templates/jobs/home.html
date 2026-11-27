@@ -1,0 +1,765 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}JobConnect | Find Your Dream Career{% endblock %}
+
+{% block extra_css %}
+
+<style>
+.jc-home {
+    width: 100%;
+    color: #1e293b;
+}
+
+.jc-home * {
+    box-sizing: border-box;
+}
+
+.jc-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 22px;
+}
+
+.jc-hero {
+    background: linear-gradient(135deg, #102f56, #2563eb);
+    border-radius: 22px;
+    padding: 75px 45px;
+    color: white;
+    margin: 30px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.jc-hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+}
+
+.jc-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.jc-hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin: 0 0 18px;
+    color: white;
+}
+
+.jc-hero h1 span {
+    color: #bfdbfe;
+}
+
+.jc-hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e0ecff;
+    margin-bottom: 30px;
+}
+
+.jc-search {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    gap: 10px;
+    max-width: 760px;
+    flex-wrap: wrap;
+}
+
+.jc-search input {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.jc-search button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.jc-search button:hover {
+    background: #1d4ed8;
+}
+
+.jc-hero-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+.jc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 35px auto 65px;
+}
+
+.jc-stat {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.jc-stat h2 {
+    color: #2563eb;
+    font-size: 29px;
+    margin: 0 0 8px;
+}
+
+.jc-stat p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.jc-section {
+    margin: 65px auto;
+}
+
+.jc-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.jc-section-heading h2 {
+    color: #1e293b;
+    font-size: 29px;
+    margin: 0 0 8px;
+}
+
+.jc-section-heading p {
+    color: #64748b;
+    margin: 0;
+}
+
+.jc-view-all {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.jc-view-all:hover {
+    text-decoration: underline;
+}
+
+.jc-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.jc-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+    transition: 0.25s;
+}
+
+.jc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+}
+
+.jc-card-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.jc-internship-tag {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.jc-card h3 {
+    font-size: 20px;
+    color: #1e293b;
+    margin: 18px 0 9px;
+}
+
+.jc-company {
+    color: #2563eb;
+    font-weight: 600;
+    margin-bottom: 17px;
+}
+
+.jc-detail {
+    color: #64748b;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.jc-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.jc-apply {
+    display: block;
+    text-align: center;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.jc-apply:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.jc-empty {
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 35px;
+    text-align: center;
+    color: #64748b;
+    grid-column: 1 / -1;
+}
+
+.jc-categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.jc-category {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.jc-category:hover {
+    border-color: #2563eb;
+    transform: translateY(-4px);
+}
+
+.jc-category-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.jc-category h3 {
+    color: #1e293b;
+    font-size: 16px;
+    margin: 0;
+}
+
+.jc-how {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.jc-how-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 28px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.jc-how-number {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 auto 17px;
+}
+
+.jc-how-card h3 {
+    color: #1e293b;
+    font-size: 19px;
+}
+
+.jc-how-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.jc-cta {
+    background: linear-gradient(135deg, #123c69, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 55px 25px;
+    border-radius: 18px;
+    margin: 65px auto 45px;
+}
+
+.jc-cta h2 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.jc-cta p {
+    color: #dbeafe;
+    margin-bottom: 25px;
+}
+
+.jc-cta a {
+    display: inline-block;
+    background: white;
+    color: #1d4ed8;
+    padding: 13px 27px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.jc-cta a:hover {
+    background: #eff6ff;
+}
+
+@media (max-width: 850px) {
+    .jc-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .jc-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .jc-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .jc-hero h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    .jc-hero {
+        padding: 45px 22px;
+    }
+
+    .jc-hero h1 {
+        font-size: 30px;
+    }
+
+    .jc-search {
+        flex-direction: column;
+    }
+
+    .jc-search input,
+    .jc-search button {
+        width: 100%;
+    }
+
+    .jc-card-grid,
+    .jc-how {
+        grid-template-columns: 1fr;
+    }
+
+    .jc-section-heading h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="jc-home">
+
+    <div class="jc-container">
+
+        <section class="jc-hero">
+
+            <div class="jc-hero-content">
+
+                <span class="jc-label">
+                    YOUR CAREER JOURNEY STARTS HERE
+                </span>
+
+                <h1>
+                    Find Your Dream Job
+                    <span>With JobConnect</span>
+                </h1>
+
+                <p>
+                    Explore exciting job opportunities and internships.
+                    Connect with employers and take the next step towards
+                    building your successful career.
+                </p>
+
+                <form method="GET" action="{% url 'job_list' %}" class="jc-search">
+
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Job title, company or skills"
+                    >
+
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Enter location"
+                    >
+
+                    <button type="submit">
+                        Search Jobs
+                    </button>
+
+                </form>
+
+                <div class="jc-hero-note">
+                    Explore jobs and internships all in one place.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="jc-stats">
+
+            <div class="jc-stat">
+                <h2>{{ jobs|length }}</h2>
+                <p>Featured Jobs</p>
+            </div>
+
+            <div class="jc-stat">
+                <h2>{{ internships|length }}</h2>
+                <p>Internships</p>
+            </div>
+
+            <div class="jc-stat">
+                <h2>24/7</h2>
+                <p>Career Access</p>
+            </div>
+
+            <div class="jc-stat">
+                <h2>100%</h2>
+                <p>Online Platform</p>
+            </div>
+
+        </section>
+
+
+        <section class="jc-section">
+
+            <div class="jc-section-heading">
+
+                <div>
+                    <h2>Featured Jobs</h2>
+                    <p>Explore the latest job opportunities.</p>
+                </div>
+
+                <a href="{% url 'job_list' %}" class="jc-view-all">
+                    View All Jobs →
+                </a>
+
+            </div>
+
+            <div class="jc-card-grid">
+
+                {% for job in jobs %}
+
+                    <div class="jc-card">
+
+                        <span class="jc-card-tag">
+                            JOB OPPORTUNITY
+                        </span>
+
+                        <h3>{{ job.title }}</h3>
+
+                        <div class="jc-company">
+                            {{ job.company }}
+                        </div>
+
+                        <p class="jc-detail">
+                            📍 {{ job.location }}
+                        </p>
+
+                        <p class="jc-detail">
+                            💼 {{ job.get_work_mode_display }}
+                        </p>
+
+                        <p class="jc-detail">
+                            💰 Salary:
+                            {% if job.salary %}
+                                {{ job.salary }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </p>
+
+                        <p class="jc-description">
+                            {{ job.description|truncatewords:18 }}
+                        </p>
+
+                        {% if user.is_authenticated %}
+
+                            <a href="{% url 'apply_job' job.id %}" class="jc-apply">
+                                Apply Now
+                            </a>
+
+                        {% else %}
+
+                            <a href="{% url 'login' %}" class="jc-apply">
+                                Login to Apply
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="jc-empty">
+                        <h3>No Jobs Available Yet</h3>
+                        <p>New job opportunities will appear here soon.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section class="jc-section">
+
+            <div class="jc-section-heading">
+
+                <div>
+                    <h2>Latest Internships</h2>
+                    <p>Start your career with valuable practical experience.</p>
+                </div>
+
+                <a href="{% url 'internship_list' %}" class="jc-view-all">
+                    View All Internships →
+                </a>
+
+            </div>
+
+            <div class="jc-card-grid">
+
+                {% for internship in internships %}
+
+                    <div class="jc-card">
+
+                        <span class="jc-card-tag jc-internship-tag">
+                            INTERNSHIP
+                        </span>
+
+                        <h3>{{ internship.title }}</h3>
+
+                        <div class="jc-company">
+                            {{ internship.company }}
+                        </div>
+
+                        <p class="jc-detail">
+                            📍 {{ internship.location }}
+                        </p>
+
+                        <p class="jc-detail">
+                            ⏳ Duration:
+                            {% if internship.duration %}
+                                {{ internship.duration }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </p>
+
+                        <p class="jc-detail">
+                            💰 Stipend:
+                            {% if internship.stipend %}
+                                {{ internship.stipend }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </p>
+
+                        <p class="jc-description">
+                            {{ internship.description|truncatewords:18 }}
+                        </p>
+
+                        {% if user.is_authenticated %}
+
+                            <a href="{% url 'apply_job' internship.id %}" class="jc-apply">
+                                Apply Now
+                            </a>
+
+                        {% else %}
+
+                            <a href="{% url 'login' %}" class="jc-apply">
+                                Login to Apply
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="jc-empty">
+                        <h3>No Internships Available Yet</h3>
+                        <p>Check back soon for new internship opportunities.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section class="jc-section">
+
+            <div class="jc-section-heading">
+                <div>
+                    <h2>Explore Career Categories</h2>
+                    <p>Find opportunities based on your interests.</p>
+                </div>
+            </div>
+
+            <div class="jc-categories">
+
+                <a href="{% url 'job_list' %}?q=developer" class="jc-category">
+                    <div class="jc-category-icon">💻</div>
+                    <h3>Software Development</h3>
+                </a>
+
+                <a href="{% url 'job_list' %}?q=designer" class="jc-category">
+                    <div class="jc-category-icon">🎨</div>
+                    <h3>Design</h3>
+                </a>
+
+                <a href="{% url 'job_list' %}?q=marketing" class="jc-category">
+                    <div class="jc-category-icon">📈</div>
+                    <h3>Marketing</h3>
+                </a>
+
+                <a href="{% url 'job_list' %}?q=data" class="jc-category">
+                    <div class="jc-category-icon">📊</div>
+                    <h3>Data Analytics</h3>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="jc-section">
+
+            <div class="jc-section-heading">
+                <div>
+                    <h2>How JobConnect Works</h2>
+                    <p>Three simple steps to move your career forward.</p>
+                </div>
+            </div>
+
+            <div class="jc-how">
+
+                <div class="jc-how-card">
+                    <div class="jc-how-number">1</div>
+                    <h3>Create Your Account</h3>
+                    <p>
+                        Register on JobConnect and access your personal
+                        career dashboard.
+                    </p>
+                </div>
+
+                <div class="jc-how-card">
+                    <div class="jc-how-number">2</div>
+                    <h3>Explore Opportunities</h3>
+                    <p>
+                        Search jobs and internships that match your skills
+                        and interests.
+                    </p>
+                </div>
+
+                <div class="jc-how-card">
+                    <div class="jc-how-number">3</div>
+                    <h3>Apply and Grow</h3>
+                    <p>
+                        Submit applications and track your career progress
+                        through your dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="jc-cta">
+
+            <h2>Ready to Start Your Career Journey?</h2>
+
+            <p>
+                Join JobConnect and discover opportunities waiting for you.
+            </p>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">
+                    Go to Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}">
+                    Get Started Today
+                </a>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

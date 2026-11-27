@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="76f735d7-3796-4ebe-8e5e-2b08a8280762" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jobconnect.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/forms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/pd.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/static/jobs/images.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/admin_dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/application_success.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/apply_job.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/base.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/employer_applications.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/employer_dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/employer_jobs.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/home.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/internships.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/job_list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/jobs.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/login.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/my_applications.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/post_job.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/profile.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/register.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/saved_jobs.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/templates/jobs/seeker_dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jobs/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/practice.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/jobs/views.py" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3L0UY0E8AGrFORbOIEAC4OG0GbK" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="openDirectoriesWithSingleClick" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.pd.executor": "Run",
+    "Python.practice.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "preferences.general"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="StructureViewState">
+    <option name="selectedTab" value="Logical" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="76f735d7-3796-4ebe-8e5e-2b08a8280762" name="Changes" comment="" />
+      <created>1792590522759</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792590522759</updated>
+      <workItem from="1792590523753" duration="2000" />
+      <workItem from="1792597382626" duration="7335000" />
+      <workItem from="1792628914233" duration="4092000" />
+      <workItem from="1792646317773" duration="3722000" />
+      <workItem from="1792668189601" duration="7018000" />
+      <workItem from="1792683118780" duration="4997000" />
+      <workItem from="1792716072260" duration="2102000" />
+      <workItem from="1792731959849" duration="1827000" />
+      <workItem from="1792896144657" duration="572000" />
+      <workItem from="1792896842239" duration="830000" />
+      <workItem from="1792897691016" duration="1049000" />
+      <workItem from="1792991554543" duration="3376000" />
+      <workItem from="1793023916306" duration="1776000" />
+      <workItem from="1793026427725" duration="2931000" />
+      <workItem from="1793078471057" duration="3595000" />
+      <workItem from="1793112773959" duration="2248000" />
+      <workItem from="1793147981356" duration="1687000" />
+      <workItem from="1793164406035" duration="5009000" />
+      <workItem from="1793187673236" duration="1223000" />
+      <workItem from="1793201958441" duration="1600000" />
+      <workItem from="1793234441079" duration="4098000" />
+      <workItem from="1793245011920" duration="889000" />
+      <workItem from="1793250953765" duration="2910000" />
+      <workItem from="1793275545529" duration="2589000" />
+      <workItem from="1793278162241" duration="2878000" />
+      <workItem from="1793290002828" duration="22000" />
+      <workItem from="1793337431549" duration="369000" />
+      <workItem from="1793339081150" duration="2286000" />
+      <workItem from="1793358282099" duration="9520000" />
+      <workItem from="1793417763995" duration="229000" />
+      <workItem from="1793423723840" duration="216000" />
+      <workItem from="1793423980759" duration="1847000" />
+      <workItem from="1793427993950" duration="1149000" />
+      <workItem from="1793454412001" duration="2415000" />
+      <workItem from="1793527046746" duration="2716000" />
+      <workItem from="1794232200917" duration="604000" />
+      <workItem from="1794285799068" duration="133000" />
+      <workItem from="1794290679947" duration="3077000" />
+      <workItem from="1794638183335" duration="22000" />
+      <workItem from="1794639120374" duration="6000" />
+      <workItem from="1794927443153" duration="333000" />
+      <workItem from="1795242366568" duration="121000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/jobs/templates/jobs/base.html</url>
+          <line>665</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/jobconnect$practice.coverage" NAME="practice Coverage Results" MODIFIED="1793169342928" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>

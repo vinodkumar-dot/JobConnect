@@ -1,0 +1,300 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}Admin Dashboard - JobConnect{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    .admin-container {
+        max-width: 1150px;
+        margin: 35px auto 55px;
+        padding: 0 22px;
+    }
+
+    .admin-welcome {
+        background: linear-gradient(135deg, #0a66c2, #173b82);
+        color: white;
+        padding: 35px;
+        border-radius: 16px;
+        margin-bottom: 32px;
+        box-shadow: 0 8px 24px rgba(10, 60, 130, 0.15);
+    }
+
+    .admin-welcome h1 {
+        margin: 0 0 12px;
+        font-size: 30px;
+    }
+
+    .admin-welcome p {
+        margin: 0;
+        color: #e2edff;
+        line-height: 1.8;
+    }
+
+    .admin-badge {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    }
+
+    .admin-section-title {
+        color: #172b4d;
+        font-size: 24px;
+        margin: 0 0 8px;
+    }
+
+    .admin-section-subtitle {
+        color: #64748b;
+        margin: 0 0 24px;
+        line-height: 1.7;
+    }
+
+    .admin-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 22px;
+    }
+
+    .admin-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background: #ffffff;
+        padding: 26px;
+        border: 1px solid #e5edf6;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .admin-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .admin-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        margin-bottom: 18px;
+        background: #e8f2ff;
+        color: #0a66c2;
+        border-radius: 12px;
+        font-size: 25px;
+    }
+
+    .admin-card h3 {
+        margin: 0 0 10px;
+        color: #173b72;
+        font-size: 19px;
+    }
+
+    .admin-card p {
+        flex-grow: 1;
+        margin: 0 0 20px;
+        color: #64748b;
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .admin-button {
+        display: inline-block;
+        padding: 11px 16px;
+        background: #0a66c2;
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+    .admin-button:hover {
+        background: #084f96;
+    }
+
+    .admin-button.secondary {
+        background: #eff6ff;
+        color: #0a66c2;
+    }
+
+    .admin-button.secondary:hover {
+        background: #dbeafe;
+    }
+
+    .admin-info {
+        margin-top: 30px;
+        padding: 20px;
+        background: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #dbeafe;
+        border-radius: 10px;
+        line-height: 1.8;
+        font-size: 14px;
+    }
+
+    .admin-info a {
+        color: #0a66c2;
+        font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+        .admin-container {
+            padding: 0 15px;
+            margin-top: 25px;
+        }
+
+        .admin-welcome {
+            padding: 25px;
+        }
+
+        .admin-welcome h1 {
+            font-size: 25px;
+        }
+
+        .admin-cards {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<main class="admin-container">
+
+
+<section class="admin-welcome">
+    <span class="admin-badge">ADMINISTRATOR PANEL</span>
+
+    <h1>
+        Welcome, {{ user.first_name|default:user.username }}!
+    </h1>
+
+    <p>
+        Manage registered users, monitor job postings, and review
+        application records from your JobConnect administration area.
+    </p>
+</section>
+
+<section>
+    <h2 class="admin-section-title">Platform Management</h2>
+
+    <p class="admin-section-subtitle">
+        Choose an area below to manage or review your platform.
+    </p>
+
+    <div class="admin-cards">
+
+        <article class="admin-card">
+            <div class="admin-card-icon">👥</div>
+
+            <h3>Manage Users</h3>
+
+            <p>
+                View registered accounts and manage user details
+                through Django's administration tools.
+            </p>
+
+            <a href="/admin/auth/user/" class="admin-button">
+                Manage Users
+            </a>
+        </article>
+
+        <article class="admin-card">
+            <div class="admin-card-icon">💼</div>
+
+            <h3>Manage Jobs</h3>
+
+            <p>
+                Open Django Admin to review, add, edit, or remove
+                job postings registered in the system.
+            </p>
+
+            <a href="/admin/" class="admin-button">
+                Manage Jobs
+            </a>
+        </article>
+
+        <article class="admin-card">
+            <div class="admin-card-icon">📄</div>
+
+            <h3>Manage Applications</h3>
+
+            <p>
+                Access Django Admin to review job application
+                records, if the application model is registered.
+            </p>
+
+            <a href="/admin/" class="admin-button">
+                Open Applications Area
+            </a>
+        </article>
+
+        <article class="admin-card">
+            <div class="admin-card-icon">🔎</div>
+
+            <h3>Browse Job Listings</h3>
+
+            <p>
+                View the jobs currently available to job seekers
+                on the public JobConnect website.
+            </p>
+
+            <a href="{% url 'job_list' %}" class="admin-button secondary">
+                View Job Listings
+            </a>
+        </article>
+
+        <article class="admin-card">
+            <div class="admin-card-icon">🌐</div>
+
+            <h3>Visit Homepage</h3>
+
+            <p>
+                Return to the main website and review the public
+                homepage and job search experience.
+            </p>
+
+            <a href="{% url 'home' %}" class="admin-button secondary">
+                Visit Homepage
+            </a>
+        </article>
+
+        <article class="admin-card">
+            <div class="admin-card-icon">⚙️</div>
+
+            <h3>Django Admin</h3>
+
+            <p>
+                Open the main administration interface to manage
+                database records and registered models.
+            </p>
+
+            <a href="/admin/" class="admin-button">
+                Open Django Admin
+            </a>
+        </article>
+
+    </div>
+</section>
+
+<div class="admin-info">
+    <strong>Administrator tip:</strong>
+    Only staff users or superusers should access the admin dashboard.
+    Job and application management options will appear in Django Admin
+    when their models are registered in your app's <code>admin.py</code>.
+</div>
+
+
+</main>
+
+{% endblock %}

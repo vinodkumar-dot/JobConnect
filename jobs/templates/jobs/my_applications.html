@@ -1,0 +1,263 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}My Applications | JobConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .applications-hero {
+        background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        padding: 40px 7%;
+    }
+
+    .applications-hero h1 {
+        color: #172554;
+        font-size: clamp(28px, 4vw, 35px);
+        margin-bottom: 8px;
+    }
+
+    .applications-hero p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .applications-container {
+        max-width: 1050px;
+        margin: 35px auto;
+        padding: 0 22px;
+    }
+
+    .section-heading {
+        margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+        color: #172554;
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+
+    .section-heading p {
+        color: #64748b;
+    }
+
+    .application-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        padding: 25px;
+        margin-bottom: 18px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .application-card:hover {
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+        transform: translateY(-2px);
+    }
+
+    .application-card h3 {
+        color: #2563eb;
+        font-size: 21px;
+        margin-bottom: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .application-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .detail-item {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 12px;
+        color: #475569;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-item strong {
+        display: block;
+        color: #172554;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1d4ed8;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        text-align: center;
+        padding: 45px 20px;
+    }
+
+    .empty-icon {
+        font-size: 45px;
+        margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+        color: #172554;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        margin-bottom: 20px;
+        line-height: 1.7;
+    }
+
+    .application-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .application-button {
+        display: inline-block;
+        padding: 11px 17px;
+        background: #2563eb;
+        color: white;
+        border-radius: 7px;
+        font-weight: bold;
+        font-size: 14px;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .application-button:hover {
+        background: #1d4ed8;
+        color: white;
+    }
+
+    .secondary-button {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .secondary-button:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    @media (max-width: 600px) {
+        .applications-hero {
+            padding: 30px 22px;
+        }
+
+        .application-card {
+            padding: 18px;
+        }
+
+        .application-details {
+            grid-template-columns: 1fr;
+        }
+
+        .application-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="applications-hero">
+    <h1>My Applications 📄</h1>
+    <p>
+        Track the jobs you've applied for and review your application details.
+    </p>
+</section>
+
+<main class="applications-container">
+
+    <div class="section-heading">
+        <h2>Your Application History</h2>
+        <p>Review your submitted job applications below.</p>
+    </div>
+
+    {% for application in applications %}
+
+        <article class="application-card">
+
+            <h3>{{ application.job_title }}</h3>
+
+            <div class="application-details">
+
+                <div class="detail-item">
+                    <strong>Company</strong>
+                    {{ application.company|default:"Not specified" }}
+                </div>
+
+                <div class="detail-item">
+                    <strong>Applied On</strong>
+                    {% if application.applied_at %}
+                        {{ application.applied_at|date:"d M Y, h:i A" }}
+                    {% else %}
+                        Date not available
+                    {% endif %}
+                </div>
+
+                <div class="detail-item">
+                    <strong>Application Status</strong>
+
+                    {% if application.status %}
+                        <span class="status-badge">
+                            {{ application.status }}
+                        </span>
+                    {% else %}
+                        <span class="status-badge">Submitted</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <div class="empty-icon">📄</div>
+
+            <h3>No Applications Yet</h3>
+
+            <p>
+                You haven't applied for any jobs yet.
+                Browse available opportunities and take the next step in your career.
+            </p>
+
+            <a href="{% url 'job_list' %}" class="application-button">
+                Explore Jobs →
+            </a>
+        </div>
+
+    {% endfor %}
+
+    <div class="application-actions">
+
+        <a href="{% url 'dashboard' %}"
+           class="application-button secondary-button">
+            ← Back to Dashboard
+        </a>
+
+        <a href="{% url 'job_list' %}" class="application-button">
+            Find More Jobs →
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock %}
+

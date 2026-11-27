@@ -1,0 +1,142 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}Job Provider Dashboard | JobConnect{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 1100px; margin: 40px auto; padding: 20px;">
+
+
+<div style="background: #eff6ff; padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+
+    <h1 style="color: #1d4ed8; margin-bottom: 10px;">Job Provider Dashboard</h1>
+
+    <p style="color: #64748b; margin-bottom: 25px;">
+        Welcome! Manage your published jobs, internships and applications from here.
+    </p>
+
+    <a href="{% url 'post_job' %}" style="display: inline-block; padding: 16px 30px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+        + POST A JOB / INTERNSHIP
+    </a>
+
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin: 30px 0;">
+
+    <div style="flex: 1; min-width: 200px; padding: 25px; background: #eaf3ff; border-radius: 12px;">
+        <h3 style="color: #1e40af;">Total Jobs Posted</h3>
+        <h2 style="font-size: 32px;">{{ total_jobs|default:0 }}</h2>
+    </div>
+
+    <div style="flex: 1; min-width: 200px; padding: 25px; background: #e8f8ef; border-radius: 12px;">
+        <h3 style="color: #166534;">Total Applications</h3>
+        <h2 style="font-size: 32px;">{{ total_applications|default:0 }}</h2>
+    </div>
+
+</div>
+
+<h2 style="color: #1e293b; margin-bottom: 20px;">Manage Your Opportunities</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 35px;">
+
+    <a href="{% url 'post_job' %}" style="padding: 14px 24px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+        + Post a Job
+    </a>
+
+    <a href="{% url 'employer_jobs' %}" style="padding: 14px 24px; background: #0f766e; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+        My Posted Jobs
+    </a>
+
+    <a href="{% url 'job_list' %}" style="padding: 14px 24px; background: #475569; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+        Browse Jobs
+    </a>
+
+    <a href="{% url 'home' %}" style="padding: 14px 24px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+        Home
+    </a>
+
+</div>
+
+<h2 style="color: #1e293b; margin-bottom: 20px;">My Published Jobs & Internships</h2>
+
+{% for job in my_jobs %}
+
+    <div style="padding: 25px; margin: 18px 0; border: 1px solid #dbe3ee; border-radius: 12px; background: white;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+
+            <h3 style="color: #1d4ed8; margin: 0;">
+                {{ job.title }}
+            </h3>
+
+            <span style="padding: 6px 12px; background: #dbeafe; color: #1d4ed8; border-radius: 20px; font-size: 13px;">
+                {{ job.get_job_type_display }}
+            </span>
+
+        </div>
+
+        <p><strong>Company:</strong> {{ job.company }}</p>
+
+        <p><strong>Location:</strong> {{ job.location }}</p>
+
+        {% if job.job_type == "internship" %}
+
+            <p><strong>Monthly Stipend:</strong> {{ job.stipend|default:"Not specified" }}</p>
+
+            <p><strong>Duration:</strong> {{ job.duration|default:"Not specified" }}</p>
+
+        {% else %}
+
+            <p><strong>Salary:</strong> {{ job.salary|default:"Not specified" }}</p>
+
+        {% endif %}
+
+        <p><strong>Work Mode:</strong> {{ job.get_work_mode_display }}</p>
+
+        <p><strong>Posted:</strong> {{ job.posted_at|date:"d M Y" }}</p>
+
+        <p><strong>Applications:</strong> {{ job.applications.count }}</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; align-items: center;">
+
+            <a href="{% url 'edit_job' job.id %}" style="display: inline-block; padding: 11px 22px; background: #2563eb; color: white; text-decoration: none; border-radius: 7px; font-weight: bold;">
+                ✏️ Edit
+            </a>
+
+            <form method="POST" action="{% url 'delete_job' job.id %}" onsubmit="return confirm('Are you sure you want to delete this opportunity? Its applications will also be deleted.');" style="margin: 0;">
+
+                {% csrf_token %}
+
+                <button type="submit" style="padding: 11px 22px; background: #dc2626; color: white; border: none; border-radius: 7px; font-weight: bold; cursor: pointer;">
+                    🗑️ Delete
+                </button>
+
+            </form>
+
+            <a href="{% url 'employer_applications' job.id %}" style="display: inline-block; padding: 11px 22px; background: #0f766e; color: white; text-decoration: none; border-radius: 7px; font-weight: bold;">
+                👥 View Applications
+            </a>
+
+        </div>
+
+    </div>
+
+{% empty %}
+
+    <div style="padding: 25px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px;">
+
+        <h3 style="color: #475569;">No Jobs Published Yet</h3>
+
+        <p>Start publishing job opportunities and internships to receive applications.</p>
+
+        <a href="{% url 'post_job' %}" style="display: inline-block; padding: 12px 22px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            Publish Your First Opportunity
+        </a>
+
+    </div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
